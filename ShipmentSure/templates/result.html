@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>ShipmentSure Result</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body { margin:0; font-family:'Poppins', sans-serif; background: linear-gradient(120deg, #f0f4ff, #d9e7ff); color:#333; }
+    .container { display:flex; justify-content:center; align-items:flex-start; min-height:100vh; padding:40px; }
+    .result-card { background:#fff; padding:30px 40px; border-radius:15px; box-shadow:0 10px 25px rgba(0,0,0,0.1); width:550px; text-align:center; transition: transform 0.3s; }
+    .result-card:hover { transform: translateY(-5px); }
+    h1 { color:#2a80b9; margin-bottom:15px; font-size:28px; }
+    h2 { font-size:24px; margin-bottom:20px; color:#27ae60; }
+    h3 { margin-top:25px; margin-bottom:15px; color:#2a80b9; }
+    p { margin-bottom:10px; font-size:15px; }
+    img { max-width:100%; border-radius:10px; box-shadow:0 5px 15px rgba(0,0,0,0.1); }
+    .link-btn, .back-btn { display:inline-block; margin-top:20px; padding:10px 20px; border-radius:10px; text-decoration:none; color:#fff; background:#2a80b9; transition: background 0.3s, transform 0.2s; }
+    .link-btn:hover, .back-btn:hover { background:#2ab6f0; transform: translateY(-2px); }
+    .link-btn { margin-right:15px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="result-card">
+      <h1>📦 Shipment Prediction Result</h1>
+      <h2>{{ prediction }}</h2>
+
+      {% if probability is not none %}
+        <p><strong>Probability:</strong> {{ probability }}</p>
+        <p><strong>Binary Output:</strong> {{ binary }}</p>
+      {% endif %}
+
+      {% if shap_img %}
+        <h3>🔍 Why the model predicted this (SHAP)</h3>
+        <img src="{{ url_for('static', filename='shap/' + shap_img) }}" alt="SHAP Summary">
+      {% endif %}
+
+      <h3>🗺 Shipment Route</h3>
+      <a href="{{ url_for('map_embed') }}" class="link-btn"><i class="fas fa-map-marked-alt"></i> Open Route Map</a>
+
+      {% if email_status %}
+        <p style="margin-top:15px;"><strong>Email Status:</strong> {{ email_status }}</p>
+      {% endif %}
+
+      <a class="back-btn" href="{{ url_for('index') }}"><i class="fas fa-undo"></i> Predict Again</a>
+    </div>
+  </div>
+</body>
+</html>

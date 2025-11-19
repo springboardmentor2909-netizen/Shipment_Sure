@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Admin Dashboard | ShipmentSure</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="admin-container">
+    <div class="admin-header">
+      <h1>🧭 Admin Dashboard</h1>
+      <p>Manage model, monitor predictions, and view logs</p>
+      <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+    </div>
+
+    <div class="admin-cards">
+      <div class="admin-card">
+        <h3>📤 Upload New Model</h3>
+        <form action="#" method="POST" enctype="multipart/form-data">
+          <input type="file" name="model_file" accept=".pkl">
+          <button class="action-btn" type="submit">Upload</button>
+        </form>
+        <p>Current model: <b>xgboost_shipment_model.pkl</b></p>
+      </div>
+
+      <div class="admin-card">
+        <h3>🔄 Retrain Model (Stub)</h3>
+        <p>This section can later trigger retraining using new data.</p>
+        <button class="action-btn" disabled>Retrain (coming soon)</button>
+      </div>
+
+      <div class="admin-card">
+        <h3>📜 Prediction Logs (Future Feature)</h3>
+        <p>Store each user prediction with timestamp and features.</p>
+        <button class="action-btn" disabled>View Logs</button>
+      </div>
+    </div>
+
+    <a href="{{ url_for('index') }}" class="back-link">← Back to Prediction</a>
+  </div>
+</body>
+</html>

@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>ShipmentSure</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="{{ url_for('static', filename='js/lottie.min.js') }}"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(120deg, #f0f4ff, #d9e7ff);
+      color: #333;
+    }
+    .page {
+      display: flex;
+      min-height: 100vh;
+    }
+    .sidebar {
+      width: 300px;
+      background: linear-gradient(180deg, #2a80b9, #2ab6f0);
+      color: #fff;
+      padding: 30px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      box-shadow: 2px 0 8px rgba(0,0,0,0.1);
+    }
+    .sidebar .logo {
+      width: 300px;
+      margin-bottom: 20px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      padding: 5px;
+      background: #fff;
+      object-fit: contain;
+    }
+
+    /* 🌟 Sidebar Text Styling */
+    .sidebar h2 {
+      margin: 10px 0;
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+    .sidebar p {
+      font-size: 16px;
+      margin-bottom: 15px;
+      line-height: 1.6;
+    }
+    .sidebar-note {
+      font-size: 15px;
+      background: rgba(255, 255, 255, 0.25);
+      color: #f9f9f9;
+      padding: 12px;
+      border-radius: 10px;
+      line-height: 1.5;
+      font-weight: 500;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+      margin-bottom: 25px;
+    }
+
+    /* 🧭 Admin Button Styling */
+    .admin-btn {
+      display: inline-block;
+      background: #fff;
+      color: #2a80b9;
+      padding: 10px 20px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+    .admin-btn:hover {
+      background: #2a80b9;
+      color: #fff;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+    }
+
+    .main {
+      flex: 1;
+      padding: 40px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      background: #f0f4ff;
+    }
+    .card {
+      background: #fff;
+      padding: 30px 40px;
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      width: 500px;
+      transition: transform 0.3s;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+    }
+    .card h3 {
+      margin-bottom: 25px;
+      color: #2a80b9;
+      text-align: center;
+      font-size: 26px;
+    }
+    .row {
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+    }
+    .row label {
+      font-weight: 500;
+      margin-bottom: 5px;
+      color: #2a80b9;
+    }
+    .row input,
+    .row select {
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+      transition: border 0.3s;
+    }
+    .row input:focus,
+    .row select:focus {
+      outline: none;
+      border-color: #2a80b9;
+      box-shadow: 0 0 5px rgba(42, 128, 185, 0.4);
+    }
+    .action-btn {
+      background: #2a80b9;
+      color: #fff;
+      font-size: 16px;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+    }
+    .action-btn:hover {
+      background: #2ab6f0;
+      transform: translateY(-2px);
+    }
+    .row.center {
+      display: flex;
+      justify-content: center;
+    }
+    #lottie-animation {
+      width: 100px;
+      height: 100px;
+      margin: 0 auto 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="sidebar">
+      <img src="{{ url_for('static', filename='images/image.png') }}" alt="logo" class="logo">
+      <h2>ShipmentSure</h2>
+      <p>Predict on-time delivery & visualize insights</p>
+      <div class="sidebar-note">
+        🚚 Enter shipment details in the panel and click Predict.<br>
+        🔍 See feature importance and shipment route.
+      </div>
+
+      <!-- 🧭 Admin Dashboard Button -->
+      <a href="{{ url_for('admin') }}" class="admin-btn">
+      <i class="fas fa-user-shield"></i> Admin Dashboard
+      </a>
+    </div>
+
+    <div class="main">
+      <div class="card">
+        <div id="lottie-animation"></div>
+        <h3>Enter Shipment Details</h3>
+        <form action="/predict" method="post">
+          <div class="row">
+            <label>Customer Care Calls</label>
+            <input type="number" name="customer_care_calls" required>
+          </div>
+          <div class="row">
+            <label>Customer Rating (1-5)</label>
+            <input type="number" name="customer_rating" min="1" max="5" required>
+          </div>
+          <div class="row">
+            <label>Cost of the Product</label>
+            <input type="number" step="0.01" name="cost_of_product" required>
+          </div>
+          <div class="row">
+            <label>Prior Purchases</label>
+            <input type="number" name="prior_purchases" required>
+          </div>
+          <div class="row">
+            <label>Product Importance</label>
+            <select name="product_importance" required>
+              <option value="low">Low</option>
+              <option value="medium">Medium</option>
+              <option value="high">High</option>
+            </select>
+          </div>
+          <div class="row">
+            <label>Gender</label>
+            <select name="gender" required>
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+            </select>
+          </div>
+          <div class="row">
+            <label>Discount Offered (%)</label>
+            <input type="number" name="discount_offered" step="0.01" required>
+          </div>
+          <div class="row">
+            <label>Weight (in gms)</label>
+            <input type="number" name="weight_in_gms" required>
+          </div>
+          <div class="row">
+            <label>Warehouse Block</label>
+            <select name="warehouse_block" required>
+              <option value="A">A</option>
+              <option value="B">B</option>
+              <option value="C">C</option>
+              <option value="D">D</option>
+              <option value="E">E</option>
+            </select>
+          </div>
+          <div class="row">
+            <label>Mode of Shipment</label>
+            <select name="mode_of_shipment" required>
+              <option value="Air">Air</option>
+              <option value="Ship">Ship</option>
+              <option value="Road">Road</option>
+            </select>
+          </div>
+          <div class="row center">
+            <button class="action-btn" type="submit"><i class="fas fa-truck"></i> Predict Shipment</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    var animation = lottie.loadAnimation({
+      container: document.getElementById('lottie-animation'),
+      renderer: 'svg',
+      loop: true,
+      autoplay: true,
+      path: '{{ url_for("static", filename="lottie/truck.json") }}'
+    });
+  </script>
+</body>
+</html>
